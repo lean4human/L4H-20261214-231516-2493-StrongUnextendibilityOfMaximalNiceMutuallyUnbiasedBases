@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "r = 2 且 p 为 2、3，指数都为 1 时维度最小，得到 d = 6。素因子数为 1、重复素数和零指数各自被相应的假设排除。",
+      "clause": "non-prime-power-dimension",
+      "conclusion": "任一这样的积属于论文的非素数幂维度。反过来，对论文所考虑的正维度，每个非素数幂 d 的素因数分解给出这些数据。重排指标保持积和最小值。",
+      "definitions": "Function.Injective p 给出指标不同时素数不同，Nat.Prime 给出素性，0 < n i 给出正指数。d 由所有素数幂的积定义。",
+      "dependencies": "使用正整数的素因数分解和有限乘积。",
+      "hypotheses": "2 ≤ r 与素数互异、指数为正一起确保至少两个不同素数整除 d。",
+      "nonvacuity": "r = 2、素数 2 和 3、指数 2 和 1 给出另一个允许的维度 d = 12。",
+      "quantifiers": "r、素数函数 p 和指数函数 n 全称量化。Fin r 的零起编号与论文从一开始的编号一一对应，积遍历所有 r 个指标。",
+      "scope_and_credit": "README 第 5 行及 Target 第 30 至 33 行对应综述第 3 页式 (1.5) 和第 79 页 Problem 10.10。https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=79",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d = 6 时 count = 3。d = 12 时两项为 5 和 4，故 count = 4，取 3 缺少等号见证。",
+      "clause": "exact-family-size",
+      "conclusion": "精确最小值满足两项假设，反向取使最小值达到的指标即可。Fin count 因此给出恰好所需数目的基，跨组互无偏使各基作为集合互异。",
+      "definitions": "令 qᵢ = pᵢⁿⁱ + 1。全称不等式给 count ≤ minᵢ qᵢ，等号见证给 minᵢ qᵢ ≤ count。于是 count = minᵢ qᵢ。",
+      "dependencies": "有限非空自然数族的最小值可取到。族的数目上界来自定理 6.6。",
+      "hypotheses": "Fin r 非空且有限，所有 qᵢ 均为自然数。每个指标都有 qᵢ ≥ 3。",
+      "nonvacuity": "在六维，把三个二能级 Pauli 本征基分别与三个三能级 Heisenberg–Weyl 本征基配对取张量积，可得到达到上界的 nice 三元组。",
+      "quantifiers": "count 只在对所有指标满足上界且在某个指标达到等号时进入结论。固定 count 后对该长度的所有族量化。",
+      "scope_and_credit": "README 第 5 行、Target 第 32 行。上界归功于 Aschbacher、Childs 和 Wocjan。Problem 10.10 固定达到该上界的族来提出强不可延拓问题。https://arxiv.org/pdf/2410.23997v2#page=41 https://arxiv.org/pdf/2410.23997v2#page=57 https://arxiv.org/pdf/2410.23997v2#page=79 https://arxiv.org/pdf/2410.23997v2#page=81",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "量化合法的任意有限索引群。各类的对易条件施于矩阵乘法，索引群须满足误差基公理。",
+      "clause": "shared-error-basis",
+      "conclusion": "论文定义为基族存在共同误差基见证。结论只依赖族和 d，对每套有效见证推出同一结论等价于从某套有效见证的存在推出结论。",
+      "definitions": "niceMubErrorBasis 在 Target 第 12 行给出群阶 d²。方阵列满足 niceMubOrthonormal 即 U_g†U_g = I，方阵因而酉。",
+      "dependencies": "使用有限群、从群到复方阵的函数以及方阵列正交归一等价于酉性。",
+      "hypotheses": "类由同一个 G 上的有限子集给出。群运算、有限性和成员判定各具相应的 Lean 类型类。有限群可运送到 Type 中的有限载体，仍覆盖任意有限群的同构类型。",
+      "nonvacuity": "将各因子的误差基取张量积，令 G 为因子索引群的直积。其阶为各因子维度平方之积 d²，同一套算子供所有类选取。",
+      "quantifiers": "G 和 operators 在全族的类条件之前引入。每个 b 都传入同一 operators，类和基分别以 Fin count 索引。",
+      "scope_and_credit": "README 第 17 行、Target 第 34 至 39 行，并参照第 6 至 17 行。来源为综述定义 6.1 和 6.2。https://arxiv.org/pdf/2410.23997v2#page=41",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "g = h 时内积是 d，g = 1 时 U_g = I 的迹也是 d。只有 g ≠ 1 受零迹限制。",
+      "clause": "error-basis-axioms",
+      "conclusion": "由酉性与乘法规则，U_g†U_h 是 U_{g⁻¹h} 的单位模倍数。g ≠ h 时该矩阵的迹为零，g = h 时迹为 d。故 d² 个算子两两 Hilbert–Schmidt 正交且非零，在 d² 维矩阵空间中组成基。特别地，矩阵标号是单射。",
+      "definitions": "算子标号 1 和矩阵 1 分别表示群单位元和恒等矩阵。Complex.normSq phase = 1 等价于相位模长为一。",
+      "dependencies": "使用酉逆、矩阵迹、单位模复标量及有限维矩阵空间。",
+      "hypotheses": "定义 6.1 的酉性、迹和乘法规则均在 Target 中明列。按乘法规则 U_eU_g 是 U_g 的单位模倍数，右乘 U_g 的逆得 U_e 是恒等矩阵的单位模倍数。对该元素重定相位即可得到 README 与 Target 采用的 U_e = I，并保留对易性、迹条件和本征向量。",
+      "nonvacuity": "张量积误差基的非单位元至少有一个非单位分量，迹为局部迹的乘积而等于零。其相位由局部相位相乘得到。",
+      "quantifiers": "酉性施于每个 g，零迹施于每个非单位元，乘法和单位模相位施于所有有序对 (g,h)。",
+      "scope_and_credit": "README 第 17 行、Target 第 12 至 17 行对应第 41 页定义 6.1。https://arxiv.org/pdf/2410.23997v2#page=31 https://arxiv.org/pdf/2410.23997v2#page=41",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恒等标号属于每类，在每个基向量上的本征值为 1。g = h 时的对易式自动成立。",
+      "clause": "commuting-classes-and-eigenvectors",
+      "conclusion": "两两对易酉矩阵可共同酉对角化。此处 d 个类内算子在共同本征基下为 d 个线性无关对角矩阵，张成维数为 d 的对角空间。误差基中再多取一个与它们全对易的算子，就会给出同一空间中的 d + 1 个正交算子，故类已极大。",
+      "definitions": "indices.card = d 选取 d 个不同标号。算子标号单射使它们恰为 d 个不同矩阵。Matrix.mulVec 表示同一向量受该算子作用，等式给出该向量的本征值。",
+      "dependencies": "使用有限集基数、酉矩阵共同对角化、Hilbert–Schmidt 正交性以及矩阵向量乘法。",
+      "hypotheses": "各类取自 one error basis 所指的同一个误差基。第 41 行提供本征向量组的正交归一性。酉算子保持向量范数，故对非零本征向量的本征值自动具单位模。",
+      "nonvacuity": "各因子的对应局部类取直积，类大小相乘为 d。张量本征向量的局部本征值相乘给出对应本征值。",
+      "quantifiers": "对每类 b，检验类中所有 g,h 的对易性，并对类内每个 g 与该基的每个向量 i 要求存在相应本征值。",
+      "scope_and_credit": "README 第 17 行、Target 第 22 至 27 行。第 5.4 节和等价命题 5.4 说明共同本征基的构造，定义 6.2 限定同一 nice 误差基。https://arxiv.org/pdf/2410.23997v2#page=31 https://arxiv.org/pdf/2410.23997v2#page=41",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b = c 时交集就是原类。若不同指标对应同一个类，就会因 d ≥ 6 而共同包含非单位元素，与该条件矛盾。",
+      "clause": "trivial-class-intersection",
+      "conclusion": "两类除恒等矩阵外互不重叠，去掉共同恒等矩阵后形成误差基子集的划分。反向由算子交集条件和标号单射得到 Lean 的成员蕴含式。",
+      "definitions": "Target 第 23 行给出每类都含群单位元。U₁ = I 且标号单射，把标号交集恰为 {1} 变成算子交集恰为 {I}。",
+      "dependencies": "使用有限集成员条件和由误差基正交性推出的标号单射。",
+      "hypotheses": "两个类是同一标号群上的有限子集，交集在这个共同载体上计算。",
+      "nonvacuity": "在张量积构造中，两个不同组号在每个因子选的是不同局部类。共同的群元素只能逐分量都是单位元。",
+      "quantifiers": "对不同基指标 b,c 和每个同时属于两类的 g，推出 g = 1。",
+      "scope_and_credit": "README 第 17 行、Target 第 40 行和第 23 行。第 31 页的划分约定以及第 41 页和第 79 页的 nice 构造说明共同的误差基和对易类。https://arxiv.org/pdf/2410.23997v2#page=31 https://arxiv.org/pdf/2410.23997v2#page=41 https://arxiv.org/pdf/2410.23997v2#page=79",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i = j 保证归一化并排除零向量，i ≠ j 保证正交并排除重复向量。",
+      "clause": "orthonormal-bases",
+      "conclusion": "这些向量均为单位向量且两两正交。用内积逐一提取线性组合的系数可得线性无关，满 d 个即张成全空间。反向可给任何正交归一基编号得到该条件。",
+      "definitions": "第 3 至 4 行把 niceMubInner 定义为所有坐标上第一项共轭乘第二项的和。第 6 至 8 行将 i = j 时的值规定为 1，i ≠ j 时规定为 0。",
+      "dependencies": "使用复共轭、有限和、正交归一和有限维线性代数。",
+      "hypotheses": "每组索引为 Fin d，向量坐标也为 Fin d。组内共有 d 个向量，所在复空间的维数为 d。",
+      "nonvacuity": "标准坐标基满足内积等式。张量积构造中的各组也因局部内积相乘而满足等式。",
+      "quantifiers": "对每组 b 以及组内任意两个指标 i,j 都检验内积。",
+      "scope_and_credit": "README 第 5 行、Target 第 41 行及第 3 至 8 行。综述定义 1.1 的对象是正交归一基。https://arxiv.org/pdf/2410.23997v2#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "组内的平方重叠为 0 或 1。最小维度 6 的任意跨组平方重叠为 1/6。",
+      "clause": "pairwise-mutual-unbiasedness",
+      "conclusion": "等式逐项表达定义 1.1 的跃迁概率。若两组有相同射线上的单位向量，平方重叠为 1，与 1/d < 1 矛盾，因此索引对应不同基。",
+      "definitions": "Complex.normSq 是复模的平方。右端在实数中求 1/d，d 由自然数转为实数且为正。",
+      "dependencies": "使用有限坐标内积、复数平方模和实数除法。",
+      "hypotheses": "给定的是正交归一基。b ≠ c 将互无偏条件施于跨组的所有向量对。",
+      "nonvacuity": "取六维张量积族的任意两组，每个跨组向量对的平方重叠是 1/2 与 1/3 之积，等于 1/6。",
+      "quantifiers": "对不同组号 b,c 及两组的所有向量指标 i,j 检验平方重叠。顺序交换只对内积取共轭，平方模相同。",
+      "scope_and_credit": "README 第 15 行和 Target 第 42 至 43 行实现综述第 3 页定义 1.1 的式 (1.2)。https://arxiv.org/pdf/2410.23997v2#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "已给基里的向量与自身平方重叠为 1，所以 d ≥ 6 时无法充当共同无偏向量。同一射线的不同单位相位代表有相同的平方重叠。",
+      "clause": "strong-unextendibility",
+      "conclusion": "按定义 6.4，所有这样的族强不可延拓恰当且仅当 Lean 的否定存在式对各族成立。一组新增互无偏基的任一单位列都可作为该存在式的反例。一条可共同无偏的射线已足以反驳强不可延拓。定理 6.6 只排除产生更多 nice 基，故留下原题的单向量排除待证。",
+      "definitions": "niceMubInner v v = 1 是复坐标平方模之和等于一，即 v 的范数为一。内层全称正是对全族每个基向量的平方重叠条件。",
+      "dependencies": "使用复内积的正定性、跨基平方重叠和定义 6.4。第 48 页与第 57 页提供有额外结构的已知特例。",
+      "hypotheses": "v 遍历全部 Fin d → ℂ。单位范数之后施加与整个基族的相容条件。基族本身满足非素数幂维度、精确数目与 nice 结构。",
+      "nonvacuity": "对任一单独的基，所有基向量之和除以 √d 就是一个与该基无偏的单位向量。原题的约束要求同一向量同时适用于整个族。",
+      "quantifiers": "对每个满足全部假设的族，否定存在单个复向量 v 同时满足单位范数和对所有 b,i 的等式。否定作用于整个存在命题。",
+      "scope_and_credit": "README 第 7 行、Target 第 44 至 45 行。强不可延拓定义见第 47 页，McNulty 与 Weigert 的一般问题见第 79 页。https://arxiv.org/pdf/2410.23997v2#page=47 https://arxiv.org/pdf/2410.23997v2#page=48 https://arxiv.org/pdf/2410.23997v2#page=57 https://arxiv.org/pdf/2410.23997v2#page=79",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7a6456e10d651e6afaab674b8291d78ee0a1ac0e661bb6890d253524aa7af5c0",
+  "repository": "lean4human/L4H-20261214-231516-2493-StrongUnextendibilityOfMaximalNiceMutuallyUnbiasedBases",
+  "reviewer_operation": "site-review-VUB4IUM_mac4QJOgybNIOmXMDdYNoJPLXeLeBqumzu0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-231516-2493-StrongUnextendibilityOfMaximalNiceMutuallyUnbiasedBases。冻结审核坐标为修订 1、源提交 1fff238bd1b2e8fed0a87f5e994257a6b52d02a3。review-context.json 与 HTTP 200 的 review-envelope.json 正文相等，状态为 awaiting_review。管理登记的题号、修订、发布修订、仓库及发布提交与坐标相符。README 第 1、5 至 7、11、15 至 17 行的标题、题面、出处及假设与管理登记和发布请求英文版逐字相同。双语题面核心字段、九条参考与 targetRegistration 的作者和 priorCredit 均与发布请求相符。登记的 leanStatement 解码字节、实施件 Target.lean 和冻结 Target.lean 三者相等，含末尾换行。重算 Target SHA-256 为 01c54ffc169d22d92d7b17e105b26f9617df724412be17a7aece7978d395ea19，与冻结摘要相同。README SHA-256 为 ab741a97108497aabaa28efa1a16441f2e567c081f5e5e0869186b4279511822。\n\n固定 PDF SHA-256 为 a655fecb11ebf5be1293ae6cf264942ad060acf252b7ca79c6ef95971e1df620，与来源记录一致。由 PDF 重新提取的 104 页布局文本与随附全文逐字节相同。首页署名 Daniel McNulty 与 Stefan Weigert，标识 arXiv:2410.23997v2，日期 2026 年 3 月 26 日。Problem 10.10 位于印刷及 PDF 第 79 页，直接承接第 41 页定理 6.6 的 nice 数量上界。第 3 页给出非素数幂维度及平方重叠的约定，第 31 和 41 页给出一个误差基与多个对易类的构造，第 47 页定义 6.4 给出强延拓所需的单向量条件。三个层次的量词均保留，即所有适用维度、各维满足假设的任意族及族内的每个基向量。第 47 页定理 6.13 只在所列条件下排除补成完整组。第 48 页猜想 6.2 专指全局 Heisenberg–Weyl 算子的本征基，在 d = 12 时该猜想的数目为 3，Problem 10.10 的数目为 4。第 78 页 Problem 10.3 涵盖所有六维互无偏三元组，故蕴含本题的六维实例。https://arxiv.org/pdf/2410.23997v2#page=1 https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=31 https://arxiv.org/pdf/2410.23997v2#page=41 https://arxiv.org/pdf/2410.23997v2#page=47 https://arxiv.org/pdf/2410.23997v2#page=48 https://arxiv.org/pdf/2410.23997v2#page=78 https://arxiv.org/pdf/2410.23997v2#page=79\n\n第 41 页归 nice 上界于 Aschbacher、Childs 和 Wocjan，第 81 页文献 [21] 对应该结果。第 48 页归十、十二、十四维特定 Heisenberg–Weyl 三元组的强不可延拓于第 87 页文献 [165] 的 Grassl、McNulty、Mišta 和 Paterek。第 57 页定理 7.9 将六维的互无偏乘积三元组归为两类，紧随其后的段落以第 91 页的文献 [285] 归功于 McNulty 和 Weigert 对这两类共同无偏向量的排除。冻结登记的 priorCredit 对各结果的适用范围吻合。补充档案的 Git blob 重算为 d78c6f6bd85a4a1b108d1af2e9d2b2c62d89a74c，档案锚定六维 Problem 10.2。Problem 10.10 的实施材料提供的是开放命题的 Lean 定义，归功材料提供原问、上界及特例。批准结论针对题面与来源的对应，数学核对基于固定文本和源码。https://arxiv.org/pdf/2410.23997v2#page=41 https://arxiv.org/pdf/2410.23997v2#page=48 https://arxiv.org/pdf/2410.23997v2#page=57 https://arxiv.org/pdf/2410.23997v2#page=81 https://arxiv.org/pdf/2410.23997v2#page=87 https://arxiv.org/pdf/2410.23997v2#page=91\n\n指定 remark3Item2 的 request.json 与同目录 response.json、after.json 和 disclosure.json 已对照。POST 回执为 HTTP 200，请求标识 b1e33fff-b8ef-446a-a1ca-0abb4cf4a3b6 与披露标识相同。后续状态为 submitted，修订从 1 变为 2，源提交与 Target 摘要一致。披露 outcome 为 accepted。剔除该样例的 agentDisclosure 后，按键排序、紧凑 UTF-8 序列化重算 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露 requestDigest 相同。证据使用这一审核正文的字段与类型，包括双语纯文字 reading、逐字证据对、逐条数学审计及 supported 和 matches。",
+  "source_digest": "ab741a97108497aabaa28efa1a16441f2e567c081f5e5e0869186b4279511822",
+  "target_id": "proposition"
+}
