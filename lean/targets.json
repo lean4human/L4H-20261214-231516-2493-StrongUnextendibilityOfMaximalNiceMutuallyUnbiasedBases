@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "01c54ffc169d22d92d7b17e105b26f9617df724412be17a7aece7978d395ea19",
-      "source": {
-        "revision": "1fff238bd1b2e8fed0a87f5e994257a6b52d02a3",
-        "path": "README.md",
-        "sha256": "ab741a97108497aabaa28efa1a16441f2e567c081f5e5e0869186b4279511822",
-        "authors": [
-          "Daniel McNulty",
-          "Stefan Weigert"
-        ],
-        "locator": "Subsection Ten dot Three, Problem Ten dot Ten, page seventy-nine of the review, arXiv version two.",
-        "prior_credit": "Aschbacher, Childs and Wocjan established the upper bound for nice families. Grassl, McNulty, Mišta and Paterek showed strong unextendibility for specific Heisenberg–Weyl triples in dimensions ten, twelve and fourteen. McNulty and Weigert established strong unextendibility for the mutually unbiased product triples in dimension six."
-      },
       "reading": {
         "en": {
           "statement": "Let $d=\\prod_{i=1}^{r}p_i^{n_i}$, where $r\\ge 2$, the $p_i$ are distinct primes and the $n_i$ are positive integers. Put $m=\\min_{1\\le i\\le r}(p_i^{n_i}+1)$. Consider any family of $m$ nice mutually unbiased orthonormal bases $\\mathcal B_1,\\ldots,\\mathcal B_m$ of $\\mathbb C^d$.\n\nMust every such family be strongly unextendible? Equivalently, is there never a unit vector $v\\in\\mathbb C^d$ satisfying $|\\langle b,v\\rangle|^2=1/d$ for every $j$ and every $b\\in\\mathcal B_j$?",
@@ -36,7 +23,44 @@
           "title": "达到 nice 上界的互无偏基族是否强不可延拓？",
           "value": "本题询问，达到 nice 互无偏基族的数量上界，是否足以排除任何与全族都无偏的新纯态。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "r 的最小值为 2，d 的最小值为 6，count 的最小值为 3。d = 6 时取三组，d = 12 时取四组。r 为 0 或 1、指数为零及重复素因子均被假设排除。",
+        "correspondence": {
+          "conclusion": "对每个满足假设的族，排除任意一个范数为一且对每组的每个基向量都有平方重叠 1/d 的复向量。由此也排除增加一整组互无偏基。",
+          "correspondence": "Target 第 30 至 33 行编码素因数分解和精确最小值，第 34 至 43 行量化一套群、误差基、类和全族基，并施加定义假设。第 3 至 27 行展开内积、正交归一、误差基和对易类，第 44 至 45 行否定共同无偏单位向量的存在。",
+          "definitions": "第 3 页定义 1.1 给出互无偏的平方重叠条件，式 (1.5) 给出非素数幂维度的分解。第 5.4 节及等价命题 5.4 给出对易酉矩阵类和共同本征基的关系。第 41 页定义 6.1 与 6.2 要求从同一个 nice 误差基取类，第 47 页定义 6.4 以共同无偏单位向量的不存在定义强不可延拓。https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=31 https://arxiv.org/pdf/2410.23997v2#page=41 https://arxiv.org/pdf/2410.23997v2#page=47",
+          "hypotheses": "量化所有至少含两个不同素因子的维度及每个恰达 nice 数量上界的族。全族由一个有限群索引的酉误差基见证。每类含 d 个两两对易的算子及恒等矩阵，两类仅共用恒等矩阵。每组基须为对应类的共同正交归一本征基，所有不同组两两互无偏。",
+          "reviewer": "site-review-VUB4IUM_mac4QJOgybNIOmXMDdYNoJPLXeLeBqumzu0",
+          "scope": "审核范围为冻结修订 1 的 Problem 10.10。定理 6.6 确定 nice 数量上界，定义 6.4 区分强、弱延拓。猜想 6.2 固定全局 Heisenberg–Weyl 算子并用较小的计数公式，Problem 10.3 只问六维但覆盖所有互无偏三元组。归功覆盖原题、数量上界和论文列出的有关特例。https://arxiv.org/pdf/2410.23997v2#page=41 https://arxiv.org/pdf/2410.23997v2#page=47 https://arxiv.org/pdf/2410.23997v2#page=48 https://arxiv.org/pdf/2410.23997v2#page=78 https://arxiv.org/pdf/2410.23997v2#page=79",
+          "source_statement": "Daniel McNulty 与 Stefan Weigert 的综述 Mutually Unbiased Bases in Composite Dimensions – A Review，arXiv:2410.23997v2，2026 年 3 月 26 日。第 10.3 节 Problem 10.10 位于印刷及 PDF 第 79 页。按数学排版转录原问为“For d = p₁ⁿ¹ … pᵣⁿʳ ∉ PP, is a set of minᵢ (pᵢⁿⁱ + 1) nice MU bases strongly unextendible?” 紧邻上段按定理 6.6 指出达到该数目的 nice 族已弱不可延拓，原问追问这种族是否都满足强不可延拓。https://arxiv.org/pdf/2410.23997v2#page=1 https://arxiv.org/pdf/2410.23997v2#page=79"
+        },
+        "dependencies": "Target 导入 Mathlib。命题使用有限自然数积、素数谓词、有限群、复矩阵乘法、迹、矩阵作用、共轭和平方模。来源对应使用综述的定义 1.1、6.1、6.2、6.4 和第 5.4 节，定理 6.6 刻画数目上界。https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=31 https://arxiv.org/pdf/2410.23997v2#page=41 https://arxiv.org/pdf/2410.23997v2#page=47",
+        "domains": "r 和 count 为自然数，p 与 n 在 Fin r 上取自然数。各素数不同，指数均正。矩阵和向量在复数域上，平方模和比例在实数域上。群类型涵盖所有有限群的同构类型。",
+        "evidence": {
+          "audit_sha256": "7e45c48a933d003654d359e104a44cb38b6b95e6689e550861c90437dd86eeb2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7a6456e10d651e6afaab674b8291d78ee0a1ac0e661bb6890d253524aa7af5c0"
+        },
+        "nonvacuity": "对每个素数幂因子取一套完整 nice 基，选同样多的前 m 组并对同一组号取各因子的张量积。乘积误差基的索引群为各因子群的直积，对应类为局部类的直积。不同类仅在恒等元相交，跨组平方重叠相乘得到 1/d。六维的一个例子来自二维 Pauli 基和三维 Heisenberg–Weyl 基。https://arxiv.org/pdf/2410.23997v2#page=39 https://arxiv.org/pdf/2410.23997v2#page=41 https://arxiv.org/pdf/2410.23997v2#page=57",
+        "preparer": "site-publication-1fff238bd1b2e8fed0a87f5e994257a6b52d02a3",
+        "reviewer": "site-review-VUB4IUM_mac4QJOgybNIOmXMDdYNoJPLXeLeBqumzu0",
+        "source_sha256": "ab741a97108497aabaa28efa1a16441f2e567c081f5e5e0869186b4279511822",
+        "target_digest": "01c54ffc169d22d92d7b17e105b26f9617df724412be17a7aece7978d395ea19"
+      },
+      "source": {
+        "authors": [
+          "Daniel McNulty",
+          "Stefan Weigert"
+        ],
+        "locator": "Subsection Ten dot Three, Problem Ten dot Ten, page seventy-nine of the review, arXiv version two.",
+        "path": "README.md",
+        "prior_credit": "Aschbacher, Childs and Wocjan established the upper bound for nice families. Grassl, McNulty, Mišta and Paterek showed strong unextendibility for specific Heisenberg–Weyl triples in dimensions ten, twelve and fourteen. McNulty and Weigert established strong unextendibility for the mutually unbiased product triples in dimension six.",
+        "revision": "1fff238bd1b2e8fed0a87f5e994257a6b52d02a3",
+        "sha256": "ab741a97108497aabaa28efa1a16441f2e567c081f5e5e0869186b4279511822"
+      },
+      "state": "ready",
+      "target_digest": "01c54ffc169d22d92d7b17e105b26f9617df724412be17a7aece7978d395ea19"
     }
   }
 }
